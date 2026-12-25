@@ -1,0 +1,59 @@
+# resources/daily.job.yml (Sections 17.2, 17.3 and 17.5)
+resources:
+  jobs:
+    shopsphere_daily:
+      name: shopsphere_daily
+      max_concurrent_runs: 1
+      timeout_seconds: 7200
+      schedule:
+        quartz_cron_expression: "0 30 6 * * ?"     # 06:30, after the 05:00 data drop
+        timezone_id: Asia/Kolkata
+        pause_status: UNPAUSED                     # development mode pauses it in dev
+      email_notifications:
+        on_failure: ["${var.alert_email}"]
+      tasks:
+        - task_key: refresh_medallion
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.shopsphere_medallion.id}
+
+        - task_key: check_quality
+          depends_on: [{task_key: refresh_medallion}]
+          notebook_task:
+            notebook_path: ../src/jobs/check_quality.py
+            base_parameters: {catalog: "${var.catalog}"}
+
+        - task_key: quality_gate
+          depends_on: [{task_key: check_quality}]
+          condition_task:
+            op: EQUAL_TO
+            left: "{{tasks.check_quality.values.quality_ok}}"
+            right: "true"
+
+        - task_key: dbt_marketing
+          depends_on: [{task_key: quality_gate, outcome: "true"}]
+          dbt_task:
+            project_directory: ../dbt/shopsphere_marketing
+            commands: ["dbt deps", "dbt build"]
+            warehouse_id: ${var.etl_warehouse_id}
+            catalog: ${var.catalog}
+            schema: marketing
+
+        - task_key: alert_data_team
+          depends_on: [{task_key: quality_gate, outcome: "false"}]
+          notebook_task:
+            notebook_path: ../src/jobs/alert_data_team.py
+            base_parameters:
+              dropped_pct: "{{tasks.check_quality.values.dropped_pct}}"
+
+        - task_key: store_exports
+          depends_on: [{task_key: dbt_marketing}]
+          for_each_task:
+            inputs: '["S001", "S002", "S003", "S004", "S005"]'
+            concurrency: 5
+            task:
+              task_key: export_one_store
+              notebook_task:
+                notebook_path: ../src/jobs/export_store.py
+                base_parameters:
+                  store_id: "{{input}}"
+                  catalog: "${var.catalog}"

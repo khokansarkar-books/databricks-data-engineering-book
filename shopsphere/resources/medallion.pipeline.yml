@@ -1,0 +1,13 @@
+# resources/medallion.pipeline.yml (Section 18.2)
+resources:
+  pipelines:
+    shopsphere_medallion:
+      name: shopsphere_medallion
+      catalog: ${var.catalog}
+      schema: silver
+      serverless: true
+      configuration:
+        landing_path: /Volumes/${var.catalog}/raw/landing
+      libraries:
+        - glob:
+            include: ../src/pipelines/**

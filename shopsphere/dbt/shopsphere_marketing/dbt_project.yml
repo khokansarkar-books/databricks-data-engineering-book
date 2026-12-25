@@ -1,0 +1,14 @@
+# dbt project for ShopSphere's marketing team (Section 16.4)
+name: shopsphere_marketing
+version: "1.0.0"
+profile: shopsphere_marketing    # supplied by the dbt task in shopsphere_daily
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  shopsphere_marketing:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

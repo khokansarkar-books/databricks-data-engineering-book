@@ -1,0 +1,20 @@
+# Writes ShopSphere sample files into the landing volume (Sections 3.6 and 23.3).
+# Run with --params days=3 to match the expected counts. The 05:00 schedule is
+# for the capstone week and starts paused. Never point this at prod data.
+resources:
+  jobs:
+    shopsphere_sample_data:
+      name: shopsphere_sample_data
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: days
+          default: "7"
+      schedule:
+        quartz_cron_expression: "0 0 5 * * ?"
+        timezone_id: Asia/Kolkata
+        pause_status: PAUSED
+      tasks:
+        - task_key: generate
+          notebook_task:
+            notebook_path: ../scripts/generate_sample_data.py

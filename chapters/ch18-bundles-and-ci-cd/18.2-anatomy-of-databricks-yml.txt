@@ -1,0 +1,15 @@
+# Databricks for Data Engineers | Section 18.2 Anatomy of databricks.yml
+
+shopsphere/
+├── databricks.yml            # bundle settings, variables, targets
+├── resources/
+│   ├── medallion.pipeline.yml
+│   └── daily.job.yml         # the job from Section 17.2
+├── src/
+│   ├── pipelines/            # bronze.py, silver.py, gold.sql
+│   ├── jobs/                 # check_quality.py, export_store.py
+│   └── shopsphere/           # shared Python package (transforms.py)
+├── dbt/shopsphere_marketing/
+└── tests/
+    ├── unit/
+    └── integration/

@@ -1,0 +1,13 @@
+# Declares the gold tables built by the pipeline (Section 16.4)
+version: 2
+
+sources:
+  - name: gold
+    database: "{{ target.catalog }}"
+    schema: gold
+    tables:
+      - name: fact_sales
+        columns:
+          - name: order_id
+            data_tests: [not_null, unique]
+      - name: daily_sales

@@ -1,0 +1,3 @@
+# Databricks for Data Engineers | Section 2.5 Where Files Live | Volumes
+
+/Volumes/<catalog>/<schema>/<volume>/<path>

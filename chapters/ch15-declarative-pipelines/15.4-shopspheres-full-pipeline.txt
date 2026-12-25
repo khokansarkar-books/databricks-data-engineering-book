@@ -1,0 +1,6 @@
+# Databricks for Data Engineers | Section 15.4 ShopSphere's Full Pipeline
+
+src/pipelines/shopsphere_medallion/
+├── 01_bronze.sql   # ingestion with Auto Loader (read_files)
+├── 02_silver.sql   # validation, quarantine, AUTO CDC, deduplication
+└── 03_gold.sql     # dimensions, facts and aggregates

@@ -1,0 +1,11 @@
+# Databricks for Data Engineers | Section 3.4 Git Folders and the Development Loop | Repository layout
+
+shopsphere-lakehouse/
+├── README.md
+├── setup/            # Chapter 3: catalogs, schemas, volumes, sample data
+├── src/
+│   ├── ingestion/    # Chapters 10–12
+│   ├── pipelines/    # Chapters 13–15
+│   └── common/       # shared Python helpers
+├── tests/            # Chapter 18
+└── databricks.yml    # Asset Bundle config, Chapter 18

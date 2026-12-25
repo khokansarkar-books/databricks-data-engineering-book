@@ -1,0 +1,42 @@
+# Databricks for Data Engineers | Section 18.2 Anatomy of databricks.yml
+
+bundle:
+  name: shopsphere
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for this target
+    default: dev
+  etl_warehouse_id:
+    description: SQL warehouse for dbt and SQL tasks
+    lookup:
+      warehouse: wh_etl
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://shopsphere-dev.cloud.databricks.com
+
+  staging:
+    workspace:
+      host: https://shopsphere-staging.cloud.databricks.com
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: staging
+    run_as:
+      service_principal_name: <staging service principal application ID>
+
+  prod:
+    mode: production
+    workspace:
+      host: https://shopsphere-prod.cloud.databricks.com
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: prod
+    run_as:
+      service_principal_name: <sp-shopsphere-prod application ID>

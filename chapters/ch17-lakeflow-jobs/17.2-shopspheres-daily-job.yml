@@ -1,0 +1,34 @@
+# Databricks for Data Engineers | Section 17.2 ShopSphere's Daily Job
+
+resources:
+  jobs:
+    shopsphere_daily:
+      name: shopsphere_daily
+      tasks:
+        - task_key: refresh_medallion
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.shopsphere_medallion.id}
+
+        - task_key: check_quality
+          depends_on: [{task_key: refresh_medallion}]
+          notebook_task:
+            notebook_path: ../src/jobs/check_quality.py
+
+        - task_key: quality_gate
+          depends_on: [{task_key: check_quality}]
+          condition_task:
+            op: EQUAL_TO
+            left: "{{tasks.check_quality.values.quality_ok}}"
+            right: "true"
+
+        - task_key: dbt_marketing
+          depends_on: [{task_key: quality_gate, outcome: "true"}]
+          dbt_task:
+            project_directory: ../dbt/shopsphere_marketing
+            commands: ["dbt deps", "dbt build"]
+            warehouse_id: ${var.etl_warehouse_id}
+
+        - task_key: alert_data_team
+          depends_on: [{task_key: quality_gate, outcome: "false"}]
+          notebook_task:
+            notebook_path: ../src/jobs/alert_data_team.py

@@ -1,0 +1,64 @@
+# ShopSphere bundle (Section 18.2)
+# Set each workspace URL with your CLI profile or the host fields below.
+bundle:
+  name: shopsphere
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for this target
+    default: dev
+  etl_warehouse_id:
+    description: SQL warehouse for dbt and SQL tasks
+    lookup:
+      warehouse: wh_etl
+  alert_email:
+    description: Where job failure emails go
+    default: data-team@example.com
+
+targets:
+  dev:
+    mode: development
+    default: true
+    # workspace:
+    #   host: https://<your-dev-workspace>.cloud.databricks.com
+
+  staging:
+    workspace:
+      # host: https://<your-staging-workspace>.cloud.databricks.com
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: staging
+    run_as:
+      service_principal_name: <staging service principal application ID>
+    resources:
+      jobs:
+        shopsphere_integration_test:
+          name: shopsphere_integration_test
+          tasks:
+            - task_key: load_sample_data
+              notebook_task:
+                notebook_path: ./scripts/generate_sample_data.py
+                base_parameters: {catalog: "${var.catalog}", days: "3"}
+            - task_key: refresh_medallion
+              depends_on: [{task_key: load_sample_data}]
+              pipeline_task:
+                pipeline_id: ${resources.pipelines.shopsphere_medallion.id}
+                full_refresh: true
+            - task_key: check_expected_counts
+              depends_on: [{task_key: refresh_medallion}]
+              notebook_task:
+                notebook_path: ./src/jobs/check_expected_counts.py
+                base_parameters: {catalog: "${var.catalog}"}
+
+  prod:
+    mode: production
+    workspace:
+      # host: https://<your-prod-workspace>.cloud.databricks.com
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: prod
+    run_as:
+      service_principal_name: <sp-shopsphere-prod application ID>

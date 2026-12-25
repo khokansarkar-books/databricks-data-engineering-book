@@ -1,0 +1,7 @@
+# Databricks for Data Engineers | Section 21.4 Databricks Apps | ShopSphere's store assistant app
+
+# app.yaml
+command: ["streamlit", "run", "app.py"]
+env:
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse     # the resource key declared for the app

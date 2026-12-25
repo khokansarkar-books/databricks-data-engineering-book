@@ -1,0 +1,13 @@
+# Databricks for Data Engineers | Section 18.2 Anatomy of databricks.yml
+
+# resources/medallion.pipeline.yml
+resources:
+  pipelines:
+    shopsphere_medallion:
+      name: shopsphere_medallion
+      catalog: ${var.catalog}
+      schema: silver
+      serverless: true
+      libraries:
+        - glob:
+            include: ../src/pipelines/**

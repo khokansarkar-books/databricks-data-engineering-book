@@ -1,0 +1,13 @@
+# Databricks for Data Engineers | Section 17.3 Control Flow | Looping: For each
+
+- task_key: store_exports
+  depends_on: [{task_key: dbt_marketing}]
+  for_each_task:
+    inputs: '["S001", "S002", "S003", "S004", "S005"]'
+    concurrency: 5
+    task:
+      task_key: export_one_store
+      notebook_task:
+        notebook_path: ../src/jobs/export_store.py
+        base_parameters:
+          store_id: "{{input}}"

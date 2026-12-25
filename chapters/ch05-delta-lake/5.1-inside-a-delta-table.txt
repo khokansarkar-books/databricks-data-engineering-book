@@ -1,0 +1,11 @@
+# Databricks for Data Engineers | Section 5.1 Inside a Delta Table
+
+orders/
+├── _delta_log/
+│   ├── 00000000000000000000.json      ← version 0: create table, add 4 files
+│   ├── 00000000000000000001.json      ← version 1: add 2 files (append)
+│   ├── 00000000000000000002.json      ← version 2: remove 1 file, add 1 (update)
+│   └── 00000000000000000010.checkpoint.parquet
+├── part-00000-a1b2....snappy.parquet
+├── part-00001-c3d4....snappy.parquet
+└── ...

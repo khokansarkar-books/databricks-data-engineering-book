@@ -1,0 +1,7 @@
+# app.yaml (Section 21.4)
+command: ["streamlit", "run", "app.py"]
+env:
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse     # the resource key declared for the app
+  - name: SHOPSPHERE_CATALOG
+    value: prod

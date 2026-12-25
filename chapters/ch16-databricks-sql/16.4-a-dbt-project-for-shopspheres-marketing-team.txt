@@ -1,0 +1,9 @@
+# Databricks for Data Engineers | Section 16.4 dbt on Databricks | A dbt project for ShopSphere's marketing team
+
+shopsphere_marketing/
+├── dbt_project.yml
+├── models/
+│   ├── sources.yml            # declares the gold tables built by the pipeline
+│   ├── staging/stg_sales.sql
+│   └── marts/campaign_performance.sql
+└── tests/                     # custom data tests

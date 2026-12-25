@@ -1,0 +1,4 @@
+# Unit tests (Section 18.4). Use databricks-connect in CI against serverless,
+# or pyspark on a laptop. Do not install both in the same environment.
+databricks-connect>=17.0
+pytest>=8
