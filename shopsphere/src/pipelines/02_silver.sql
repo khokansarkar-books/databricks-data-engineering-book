@@ -29,13 +29,6 @@ SEQUENCE BY event_ts
 COLUMNS * EXCEPT (op, _rescued_data, _ingested_at, _source_file)
 STORED AS SCD TYPE 1;
 
--- When each order was first placed. silver.orders keeps only the latest
--- event, so order_ts (Sections 5.3 and 13.4) is derived here. See ERRATA.md.
-CREATE OR REFRESH MATERIALIZED VIEW silver.order_placed
-COMMENT 'Time each order was first placed'
-AS SELECT order_id, min(event_ts) AS order_ts
-FROM silver.orders_valid
-GROUP BY order_id;
 
 -- Customers: SCD Type 2 with selected history (Section 12.5)
 CREATE OR REFRESH STREAMING TABLE silver.customers_history

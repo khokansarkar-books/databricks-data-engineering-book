@@ -8,7 +8,7 @@ CREATE OR REFRESH STREAMING TABLE bronze.orders_cdc
 COMMENT 'Order change events (INSERT, UPDATE) from the order system'
 AS SELECT *, current_timestamp() AS _ingested_at, _metadata.file_path AS _source_file
 FROM STREAM read_files('${landing_path}/orders/', format => 'json',
-  schemaHints => 'order_id BIGINT, quantity INT, unit_price DOUBLE, event_ts TIMESTAMP');
+  schemaHints => 'order_id BIGINT, quantity INT, unit_price DOUBLE, event_ts TIMESTAMP, order_ts TIMESTAMP');
 
 -- CRM daily exports (Section 10.3 uses COPY INTO; in the pipeline the same
 -- files are read incrementally so AUTO CDC can stream from them, Section 12.5)
