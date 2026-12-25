@@ -8,9 +8,9 @@ from those listings, with the changes below so that it deploys as one bundle.
 
 | Section | Listing | Issue | In `shopsphere/` |
 | --- | --- | --- | --- |
-| 12.4, 13.4, 20.4 | SCD Type 2 query, `fact_sales`, `orders_freshness` alert | These read `silver.orders.order_ts`, but `silver.orders` is built with AUTO CDC from the change events (12.5, 15.4), so it has `event_ts` (the latest event), not `order_ts` | A small materialized view, `silver.order_placed`, gives each order's first event time as `order_ts`; `fact_sales` joins it. The freshness alert uses `max(event_ts)` |
-| 20.4 | `daily_orders_volume` alert | Uses `sale_date` and `order_count`; `gold.daily_sales` (13.4) has `order_date` and `orders`. The book says to adjust the names | Column names adjusted |
-| 12.5 | `customers_apply` flow | `COLUMNS * EXCEPT` leaves out `_rescued_data`, which `read_files` adds | `_rescued_data` added to the list |
+| 3.6, 12.4, 12.5, 13.4, 15.4, 20.4 | Sample-data generator and the queries that read `silver.orders.order_ts` | The generator's order events carry only `event_ts`, so the `silver.orders` built with AUTO CDC (12.5, 15.4) has no `order_ts`, and the SCD Type 2 query, `fact_sales` and the freshness alert fail | Every order event now also carries `order_ts`, the time the order was placed, as an order system's change feed would; the bronze schema hints read it as `TIMESTAMP`. Row counts and totals are unchanged. This fix is being made in the book too |
+| 20.4, 20.5 | `daily_orders_volume` alert and the runbook's check query | Use `sale_date` and `order_count`; `gold.daily_sales` (13.4) has `order_date` and `orders` | Column names adjusted. Being corrected in the book |
+| 12.5 | `customers_apply` flow | `COLUMNS * EXCEPT` leaves out `_rescued_data`, which `read_files` adds | `_rescued_data` added to the list. Being corrected in the book |
 | 8.3, 8.4 | Row filter and email mask | Applied to `prod.silver.customers`; in the pipeline the customer table is `silver.customers_history` | Applied to `silver.customers_history` in `setup/03_row_filter_and_mask.sql` |
 | 21.4 | Store assistant app | Reads `store_name` from `gold.store_performance`, which the book lists (23.1) but does not print | `store_performance` built with a `store_name` column |
 | 18.2, 18.3 | `databricks.yml` | Workspace hosts are example addresses | Hosts commented out: set them, or use a CLI profile |
@@ -19,7 +19,7 @@ from those listings, with the changes below so that it deploys as one bundle.
 
 - **One pipeline for everything.** The book builds some bronze tables by hand first (Chapters 5, 10 and 11) and later replaces them with pipeline tables. Here all six bronze tables are in `src/pipelines/01_bronze.sql`, as in the capstone (23.1). The CRM files are read with `read_files` instead of `COPY INTO`, so AUTO CDC can stream from them.
 - **No hard-coded catalog.** Pipeline SQL uses schema names only (`bronze.`, `silver.`, `gold.`); the catalog comes from the bundle target, and the landing path from the pipeline setting `landing_path`.
-- **Sample-data generator** runs as a notebook (widgets, as printed) or locally with `--days` and `--base`. It refuses catalogs ending in `prod`. The data is unchanged.
+- **Sample-data generator** runs as a notebook (widgets, as printed) or locally with `--days` and `--base`. It refuses catalogs ending in `prod`. Apart from the `order_ts` field above, the data is unchanged.
 - **Unit test** (18.4) uses Databricks Connect when you are logged in, and falls back to local Spark otherwise.
 - **GitHub Actions workflow** (18.5) is in `shopsphere/.github/workflows/`. GitHub only runs workflows from a repository's root, so copy `shopsphere/` into its own repository to use it. This repository's own `.github/workflows/unit-tests.yml` runs the unit tests on every pull request.
 

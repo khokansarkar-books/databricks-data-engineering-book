@@ -1,6 +1,7 @@
 # Databricks notebook source
 # ShopSphere sample-data generator (Section 3.6 of "Databricks for Data Engineers").
-# The data is identical to the printed listing: same seed, same rows.
+# Same seed and rows as the printed listing. Order events also carry order_ts,
+# the time the order was placed (see ERRATA.md).
 import csv, json, os, random
 from datetime import datetime, timedelta
 
@@ -92,7 +93,8 @@ for d in range(days):
              "customer_id": f"C{random.randint(1, N_CUSTOMERS):05d}",
              "store_id": random.choice(STORES)["store_id"],
              "product_id": p["product_id"], "quantity": random.randint(1, 5),
-             "unit_price": p["price"], "status": "PLACED", "event_ts": ts.isoformat()}
+             "unit_price": p["price"], "status": "PLACED",
+             "order_ts": ts.isoformat(), "event_ts": ts.isoformat()}
         if random.random() < 0.01:
             o["quantity"] = -1             # a bad record for the data-quality chapters
         events.append(o)

@@ -37,7 +37,7 @@ CLUSTER BY AUTO
 COMMENT 'One row per order, with the customer region at the time of the order'
 AS SELECT
   o.order_id,
-  to_date(p.order_ts)                 AS order_date,
+  to_date(o.order_ts)                 AS order_date,
   o.customer_id,
   o.product_id,
   o.store_id,
@@ -47,11 +47,10 @@ AS SELECT
   round(o.quantity * o.unit_price, 2) AS revenue,
   o.status
 FROM silver.orders o
-JOIN silver.order_placed p USING (order_id)
 LEFT JOIN gold.dim_customer c
   ON  o.customer_id = c.customer_id
-  AND to_date(p.order_ts) >= c.valid_from
-  AND (to_date(p.order_ts) < c.valid_to OR c.valid_to IS NULL);
+  AND to_date(o.order_ts) >= c.valid_from
+  AND (to_date(o.order_ts) < c.valid_to OR c.valid_to IS NULL);
 
 CREATE OR REFRESH MATERIALIZED VIEW gold.daily_sales
 COMMENT 'Orders, revenue and cancellations per day and store city'

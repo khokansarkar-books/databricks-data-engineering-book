@@ -41,5 +41,8 @@ def test_bad_records_exist(tmp_path):
     for root, _, files in os.walk(base / "orders"):
         for f in files:
             with open(os.path.join(root, f)) as fh:
-                bad += sum(1 for line in fh if json.loads(line)["quantity"] <= 0)
+                rows = [json.loads(line) for line in fh]
+                bad += sum(1 for r in rows if r["quantity"] <= 0)
+                # every event carries the time its order was placed (ERRATA.md)
+                assert all(r["order_ts"] <= r["event_ts"] for r in rows)
     assert bad == 32      # quarantined by silver.orders_quarantine
