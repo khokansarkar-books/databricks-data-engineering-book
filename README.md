@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://www.amazon.com/s?k=Databricks+for+Data+Engineers+Khokan+Sarkar"><img src="docs/images/cover.jpg" alt="Databricks for Data Engineers, January 2027 edition, by Khokan Sarkar" width="260"></a>
+  <a href="https://www.amazon.com/dp/B0HRVF55LK"><img src="docs/images/cover.jpg" alt="Databricks for Data Engineers, January 2027 edition, by Khokan Sarkar" width="260"></a>
 </p>
 
 <h1 align="center">Databricks for Data Engineers</h1>
@@ -9,8 +9,9 @@ Companion code for the book by <b>Khokan Sarkar</b> · January 2027 edition<br>
 <i>The Databricks Data and AI Engineering Series</i></p>
 
 <p align="center">
-  <a href="https://www.amazon.com/s?k=Databricks+for+Data+Engineers+Khokan+Sarkar"><b>Kindle edition on Amazon</b></a> &nbsp;·&nbsp;
-  <a href="https://www.amazon.com/s?k=Databricks+for+Data+Engineers+Khokan+Sarkar"><b>Paperback on Amazon</b></a>
+  <a href="https://www.amazon.com/dp/B0HRVF55LK"><b>Kindle edition on Amazon</b></a> &nbsp;·&nbsp;
+  <a href="https://www.amazon.com/dp/B0HRVR3PV4"><b>Paperback on Amazon</b></a> &nbsp;·&nbsp;
+  <a href="https://www.amazon.com/dp/B0HXLX7SXT"><b>Hardcover on Amazon</b></a>
 </p>
 
 ---
@@ -46,7 +47,7 @@ This repository holds that lakehouse as a project you can deploy, plus every cod
   <br><sub>Figure 23.1: the complete platform you build in the capstone</sub>
 </p>
 
-The book explains every step, the design choices behind it and the trade-offs, with 58 diagrams, review questions with answers in every chapter and a map to the Databricks Certified Data Engineer Associate and Professional exams. **[Get the Kindle edition](https://www.amazon.com/s?k=Databricks+for+Data+Engineers+Khokan+Sarkar)** or **[the paperback](https://www.amazon.com/s?k=Databricks+for+Data+Engineers+Khokan+Sarkar)**.
+The book explains every step, the design choices behind it and the trade-offs, with 58 diagrams, review questions with answers in every chapter and a map to the Databricks Certified Data Engineer Associate and Professional exams. **[Get the Kindle edition](https://www.amazon.com/dp/B0HRVF55LK)**, **[the paperback](https://www.amazon.com/dp/B0HRVR3PV4)** or **[the hardcover](https://www.amazon.com/dp/B0HXLX7SXT)**.
 
 ## What is here
 
