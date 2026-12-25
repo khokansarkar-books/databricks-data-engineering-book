@@ -6,6 +6,6 @@ CREATE FLOW customers_apply AS AUTO CDC INTO dev.silver.customers_history
 FROM STREAM(dev.bronze.customers)
 KEYS (customer_id)
 SEQUENCE BY export_date
-COLUMNS * EXCEPT (_ingested_at, _source_file)
+COLUMNS * EXCEPT (_ingested_at, _source_file, _rescued_data)
 STORED AS SCD TYPE 2
 TRACK HISTORY ON city, region, loyalty_tier;

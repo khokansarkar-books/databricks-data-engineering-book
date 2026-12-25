@@ -77,7 +77,8 @@ for d in range(days):
              "customer_id": f"C{random.randint(1, N_CUSTOMERS):05d}",
              "store_id": random.choice(STORES)["store_id"],
              "product_id": p["product_id"], "quantity": random.randint(1, 5),
-             "unit_price": p["price"], "status": "PLACED", "event_ts": ts.isoformat()}
+             "unit_price": p["price"], "status": "PLACED",
+             "order_ts": ts.isoformat(), "event_ts": ts.isoformat()}
         if random.random() < 0.01:
             o["quantity"] = -1             # a bad record for the data-quality chapters
         events.append(o)

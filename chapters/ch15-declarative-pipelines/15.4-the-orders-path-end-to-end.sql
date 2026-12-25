@@ -4,7 +4,7 @@
 CREATE OR REFRESH STREAMING TABLE dev.bronze.orders_cdc
 AS SELECT *, current_timestamp() AS _ingested_at, _metadata.file_path AS _source_file
 FROM STREAM read_files('/Volumes/dev/raw/landing/orders/', format => 'json',
-  schemaHints => 'order_id BIGINT, quantity INT, unit_price DOUBLE, event_ts TIMESTAMP');
+  schemaHints => 'order_id BIGINT, quantity INT, unit_price DOUBLE, event_ts TIMESTAMP, order_ts TIMESTAMP');
 
 -- 02_silver.sql
 CREATE OR REFRESH STREAMING TABLE dev.silver.orders_valid (

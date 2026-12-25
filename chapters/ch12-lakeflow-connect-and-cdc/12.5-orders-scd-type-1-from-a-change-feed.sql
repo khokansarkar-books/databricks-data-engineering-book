@@ -8,7 +8,7 @@ CREATE OR REFRESH STREAMING TABLE dev.bronze.orders_cdc AS
 SELECT * FROM STREAM read_files(
   '/Volumes/dev/raw/landing/orders/',
   format => 'json',
-  schemaHints => 'order_id BIGINT, quantity INT, unit_price DOUBLE, event_ts TIMESTAMP');
+  schemaHints => 'order_id BIGINT, quantity INT, unit_price DOUBLE, event_ts TIMESTAMP, order_ts TIMESTAMP');
 
 -- Silver: the current state of every order
 CREATE OR REFRESH STREAMING TABLE dev.silver.orders;

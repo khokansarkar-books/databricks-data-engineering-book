@@ -1,16 +1,24 @@
 # Errata and differences from the book
 
 This repository goes with the January 2027 edition of *Databricks for Data Engineers*.
-The files in `chapters/` are exactly as printed. The project in `shopsphere/` is assembled
-from those listings, with the changes below so that it deploys as one bundle.
+The files in `chapters/` match the book as corrected on 26 December 2026. The project in
+`shopsphere/` is assembled from those listings, with the changes below so that it deploys as one bundle.
 
-## Issues in the printed listings
+## Corrections to the printed listings
 
-| Section | Listing | Issue | In `shopsphere/` |
+The book was corrected on 26 December 2026. Copies bought earlier may still show the original
+listings below. The files in `chapters/` and the project in `shopsphere/` include these fixes.
+
+| Section | Listing | Issue in earlier copies | Correction |
 | --- | --- | --- | --- |
-| 3.6, 12.4, 12.5, 13.4, 15.4, 20.4 | Sample-data generator and the queries that read `silver.orders.order_ts` | The generator's order events carry only `event_ts`, so the `silver.orders` built with AUTO CDC (12.5, 15.4) has no `order_ts`, and the SCD Type 2 query, `fact_sales` and the freshness alert fail | Every order event now also carries `order_ts`, the time the order was placed, as an order system's change feed would; the bronze schema hints read it as `TIMESTAMP`. Row counts and totals are unchanged. This fix is being made in the book too |
-| 20.4, 20.5 | `daily_orders_volume` alert and the runbook's check query | Use `sale_date` and `order_count`; `gold.daily_sales` (13.4) has `order_date` and `orders` | Column names adjusted. Being corrected in the book |
-| 12.5 | `customers_apply` flow | `COLUMNS * EXCEPT` leaves out `_rescued_data`, which `read_files` adds | `_rescued_data` added to the list. Being corrected in the book |
+| 3.6, 12.4, 12.5, 13.4, 15.4, 20.4 | Sample-data generator and the queries that read `silver.orders.order_ts` | The generator's order events carry only `event_ts`, so the `silver.orders` built with AUTO CDC (12.5, 15.4) has no `order_ts`, and the SCD Type 2 query, `fact_sales` and the freshness alert fail | Every order event now also carries `order_ts`, the time the order was placed, as an order system's change feed would; the bronze schema hints read it as `TIMESTAMP`. Row counts and totals are unchanged |
+| 20.4, 20.5 | `daily_orders_volume` alert and the runbook's check query | Use `sale_date` and `order_count`; `gold.daily_sales` (13.4) has `order_date` and `orders` | Column names changed to `order_date` and `orders` |
+| 12.5 | `customers_apply` flow | `COLUMNS * EXCEPT` leaves out `_rescued_data`, which `read_files` adds | `_rescued_data` added to the list |
+
+## Differences between the book and `shopsphere/`
+
+| Section | Listing | In the book | In `shopsphere/` |
+| --- | --- | --- | --- |
 | 8.3, 8.4 | Row filter and email mask | Applied to `prod.silver.customers`; in the pipeline the customer table is `silver.customers_history` | Applied to `silver.customers_history` in `setup/03_row_filter_and_mask.sql` |
 | 21.4 | Store assistant app | Reads `store_name` from `gold.store_performance`, which the book lists (23.1) but does not print | `store_performance` built with a `store_name` column |
 | 18.2, 18.3 | `databricks.yml` | Workspace hosts are example addresses | Hosts commented out: set them, or use a CLI profile |

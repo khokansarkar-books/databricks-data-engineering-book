@@ -2,10 +2,10 @@
 
 -- Alert: daily_orders_volume
 WITH daily AS (
-  SELECT sale_date, sum(order_count) AS orders
+  SELECT order_date, sum(orders) AS orders
   FROM prod.gold.daily_sales
-  WHERE sale_date >= current_date() - INTERVAL 29 DAYS
-  GROUP BY sale_date
+  WHERE order_date >= current_date() - INTERVAL 29 DAYS
+  GROUP BY order_date
 )
-SELECT max_by(orders, sale_date) / avg(orders) AS ratio_to_average
+SELECT max_by(orders, order_date) / avg(orders) AS ratio_to_average
 FROM daily;

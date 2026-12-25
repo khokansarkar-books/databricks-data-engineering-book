@@ -1,7 +1,6 @@
 # Databricks notebook source
 # ShopSphere sample-data generator (Section 3.6 of "Databricks for Data Engineers").
-# Same seed and rows as the printed listing. Order events also carry order_ts,
-# the time the order was placed (see ERRATA.md).
+# Same seed, rows and fields as the listing in section 3.6.
 import csv, json, os, random
 from datetime import datetime, timedelta
 
